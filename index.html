@@ -3,112 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tesla Model 3 | Drive the Future</title>
-  <meta name="description" content="Tesla Model 3 홍보용 랜딩 페이지. 퍼포먼스, 주행거리, 충전, 소프트웨어 경험을 한 페이지에 소개합니다." />
+  <title>Model 3 | 전기 세단의 새로운 기준</title>
+  <meta name="description" content="Model 3의 퍼포먼스, 효율, 소프트웨어 경험을 담은 프리미엄 프로모션 페이지" />
   <style>
     :root {
-      --bg: #0b0d10;
-      --panel: rgba(255,255,255,0.06);
-      --text: #f4f7fb;
-      --muted: #aab4c3;
-      --line: rgba(255,255,255,0.12);
-      --accent: #e82127;
-      --accent2: #ffffff;
-      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --bg:#080a0d;
+      --bg2:#11161d;
+      --text:#f5f7fa;
+      --muted:#a3adba;
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.05);
+      --accent:#e82127;
+      --shadow:0 24px 80px rgba(0,0,0,.38);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
       background:
-        radial-gradient(circle at top right, rgba(232,33,39,.22), transparent 25%),
-        radial-gradient(circle at left center, rgba(255,255,255,.08), transparent 20%),
-        linear-gradient(180deg, #0b0d10 0%, #11151b 100%);
-      color: var(--text);
-      line-height: 1.5;
+        radial-gradient(circle at 80% 10%, rgba(232,33,39,.20), transparent 22%),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.06), transparent 18%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      line-height:1.55;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    header {
-      position: sticky; top: 0; z-index: 5;
-      backdrop-filter: blur(14px);
-      background: rgba(11,13,16,.65);
-      border-bottom: 1px solid var(--line);
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,10,13,.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+    .brand{font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+
+    .hero{padding:92px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(232,33,39,.30);background:rgba(232,33,39,.10);border-radius:999px;color:#ffd7d8;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:18px 0 16px;font-size:clamp(42px,7vw,82px);line-height:.96;letter-spacing:-.03em}
+    .lead{font-size:18px;color:var(--muted);max-width:650px}
+    .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .btn{padding:14px 22px;border-radius:999px;border:1px solid var(--line);font-weight:700;transition:.2s ease;background:rgba(255,255,255,.02)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--text);color:#0b0d10;border-color:transparent}
+    .btn.ghost{color:var(--text)}
+
+    .visual-card,.card{background:var(--glass);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+    .visual-card{padding:22px}
+    .visual{
+      aspect-ratio:16/10;border-radius:22px;overflow:hidden;position:relative;
+      background:linear-gradient(180deg,#1c222b 0%,#0c1015 100%);
+      border:1px solid rgba(255,255,255,.08)
     }
-    nav { display:flex; justify-content:space-between; align-items:center; padding: 16px 0; }
-    .logo { font-weight: 800; letter-spacing: .12em; }
-    .menu { display:flex; gap: 18px; color: var(--muted); font-size: 14px; }
-    .hero {
-      padding: 92px 0 56px;
-      display:grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items:center;
+    .visual::before{
+      content:"";position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1600&q=80') center/cover;
+      transform:scale(1.02)
     }
-    .eyebrow {
-      display:inline-block; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
-      color:#ffd3d4; background: rgba(232,33,39,.15); border:1px solid rgba(232,33,39,.35);
-      padding:8px 12px; border-radius:999px;
+    .overlay{
+      position:absolute;left:18px;right:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px
     }
-    h1 { font-size: clamp(40px, 7vw, 78px); line-height: .95; margin: 18px 0 18px; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 640px; }
-    .cta { display:flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
-    .btn {
-      padding: 14px 20px; border-radius: 999px; border: 1px solid var(--line);
-      font-weight: 700; transition: .2s ease; display:inline-flex; align-items:center; gap:10px;
-    }
-    .btn.primary { background: var(--accent); border-color: transparent; color: white; }
-    .btn:hover { transform: translateY(-1px); }
-    .hero-card {
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
-      border:1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow);
-    }
-    .car {
-      width: 100%; aspect-ratio: 16/10; border-radius: 20px;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(255,255,255,.35), transparent 35%),
-        linear-gradient(180deg, #1b2028 0%, #0f1218 100%);
-      position: relative; overflow:hidden; border:1px solid rgba(255,255,255,.08);
-    }
-    .car::before {
-      content: ""; position:absolute; inset: 18% 8% 14%;
-      background: url('https://images.unsplash.com/photo-1617704548623-340376564e68?auto=format&fit=crop&w=1200&q=80') center/cover;
-      border-radius: 18px; filter: saturate(1.05) contrast(1.02);
-    }
-    .specs { display:grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 14px; }
-    .spec {
-      background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 18px; padding: 16px;
-    }
-    .spec b { display:block; font-size: 22px; margin-bottom: 4px; }
-    section { padding: 34px 0; }
-    .section-head { display:flex; justify-content:space-between; gap:16px; align-items:end; margin-bottom: 18px; }
-    .section-head h2 { font-size: 30px; margin:0; }
-    .section-head p { color: var(--muted); margin:0; max-width: 620px; }
-    .grid-3 { display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .card {
-      background: var(--panel); border:1px solid var(--line); border-radius: 24px; padding: 22px;
-      box-shadow: var(--shadow);
-    }
-    .card h3 { margin-top: 0; margin-bottom: 8px; font-size: 20px; }
-    .card p { color: var(--muted); margin: 0; }
-    .highlight {
-      display:grid; grid-template-columns: 1fr 1fr; gap:18px; align-items:stretch;
-    }
-    .timeline { display:grid; gap:14px; }
-    .step { display:flex; gap:14px; }
-    .num {
-      width: 34px; height:34px; border-radius:50%; display:grid; place-items:center;
-      background: rgba(232,33,39,.16); color:#ffd7d8; font-weight:800; flex: 0 0 34px;
-    }
-    .quote {
-      font-size: clamp(22px, 3vw, 34px); line-height: 1.15; font-weight: 700;
-    }
-    footer { padding: 38px 0 70px; color: var(--muted); font-size: 14px; }
-    @media (max-width: 900px) {
-      .hero, .highlight, .grid-3 { grid-template-columns: 1fr; }
-      .specs { grid-template-columns: 1fr 1fr 1fr; }
-      .menu { display:none; }
-    }
-    @media (max-width: 640px) {
-      .specs { grid-template-columns: 1fr; }
-      h1 { line-height: 1.02; }
+    .metric{background:rgba(8,10,13,.62);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.10);padding:16px;border-radius:18px}
+    .metric b{display:block;font-size:24px;margin-bottom:4px}
+    .metric span{color:#c7d0dc;font-size:13px}
+
+    section{padding:34px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+    .section-head h2{margin:0;font-size:30px;letter-spacing:-.02em}
+    .section-head p{margin:0;color:var(--muted);max-width:650px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:24px}
+    .card h3{margin:0 0 10px;font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .quote{font-size:clamp(24px,3vw,38px);line-height:1.15;font-weight:750;letter-spacing:-.03em}
+    .list{display:grid;gap:14px}
+    .item{display:flex;gap:14px}
+    .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 36px;background:rgba(232,33,39,.16);color:#ffd9da;font-weight:800}
+    .label{font-weight:700;margin-bottom:4px}
+    .small{color:var(--muted)}
+    .banner{padding:30px;border-radius:28px;background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:var(--shadow)}
+    .banner h2{margin:0 0 10px;font-size:34px}
+    footer{padding:38px 0 64px;color:var(--muted);font-size:14px}
+    @media (max-width:900px){
+      .hero,.split,.grid-3{grid-template-columns:1fr}
+      .overlay{grid-template-columns:1fr}
+      .nav-links{display:none}
     }
   </style>
 </head>
@@ -116,11 +93,11 @@
   <header>
     <div class="wrap">
       <nav>
-        <a class="logo" href="#top">MODEL 3</a>
-        <div class="menu">
-          <a href="#features">핵심 특징</a>
-          <a href="#experience">경험</a>
-          <a href="#why">왜 모델 3인가</a>
+        <a class="brand" href="#top">Model 3</a>
+        <div class="nav-links">
+          <a href="#performance">Performance</a>
+          <a href="#experience">Experience</a>
+          <a href="#ownership">Ownership</a>
         </div>
       </nav>
     </div>
@@ -129,87 +106,95 @@
   <main class="wrap" id="top">
     <section class="hero">
       <div>
-        <span class="eyebrow">Tesla Promo Landing Page</span>
-        <h1>일상을 바꾸는 전기 세단,<br/>Tesla Model 3</h1>
+        <div class="tag">Electric Sedan · Premium Experience</div>
+        <h1>전기 세단의<br>새로운 기준</h1>
         <p class="lead">
-          빠른 응답성, 긴 주행거리, 지속적인 소프트웨어 업데이트, 그리고 미니멀한 실내 경험까지.
-          Model 3는 단순한 이동수단이 아니라 매일 타고 싶은 테크 제품에 가깝습니다.
+          Model 3는 속도만 강조하는 차가 아닙니다. 즉각적인 반응성, 긴 주행거리, 정제된 실내 경험,
+          그리고 시간이 갈수록 진화하는 소프트웨어까지. 이동을 더 조용하고, 더 빠르고, 더 스마트하게 바꿉니다.
         </p>
         <div class="cta">
-          <a class="btn primary" href="#features">핵심 특징 보기</a>
-          <a class="btn" href="#why">구매 포인트 확인</a>
+          <a class="btn primary" href="#performance">핵심 가치 보기</a>
+          <a class="btn ghost" href="#ownership">구매 포인트 보기</a>
         </div>
       </div>
-      <div class="hero-card">
-        <div class="car" aria-label="Tesla Model 3 visual"></div>
-        <div class="specs">
-          <div class="spec"><b>Long Range</b><span>여유 있는 장거리 주행</span></div>
-          <div class="spec"><b>AWD</b><span>안정적인 사계절 퍼포먼스</span></div>
-          <div class="spec"><b>OTA</b><span>계속 진화하는 차량 경험</span></div>
+      <div class="visual-card">
+        <div class="visual">
+          <div class="overlay">
+            <div class="metric"><b>Long Range</b><span>여유 있는 일상과 장거리의 균형</span></div>
+            <div class="metric"><b>Instant Response</b><span>가속 페달과 동시에 체감되는 토크</span></div>
+            <div class="metric"><b>Software Defined</b><span>업데이트로 완성되는 차량 경험</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="features">
+    <section id="performance">
       <div class="section-head">
-        <h2>핵심 특징</h2>
-        <p>홍보용 페이지답게 복잡한 설명보다, 구매자가 바로 체감하는 포인트 위주로 압축했습니다.</p>
+        <h2>퍼포먼스가 만드는 만족감</h2>
+        <p>숫자보다 중요한 건 체감입니다. Model 3는 출발, 추월, 고속 안정감에서 전기차다운 즉각성을 보여줍니다.</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>즉각적인 가속감</h3>
-          <p>전기차 특유의 즉시 토크로 시내 주행과 고속 합류 모두 경쾌합니다. 숫자보다 “반응성” 체감이 큽니다.</p>
+          <h3>즉각적인 가속</h3>
+          <p>정지 상태에서 출발할 때의 반응이 매우 빠릅니다. 시내 주행은 더 가볍게, 고속도로 합류는 더 자신 있게 느껴집니다.</p>
         </div>
         <div class="card">
-          <h3>긴 주행거리</h3>
-          <p>출퇴근은 물론 주말 장거리 이동까지 여유 있게 대응합니다. 충전 스트레스가 비교적 낮은 편입니다.</p>
+          <h3>낮은 무게중심</h3>
+          <p>배터리 구조에서 오는 낮은 무게중심 덕분에 차체 거동이 안정적이고, 세단 특유의 균형감이 살아 있습니다.</p>
         </div>
         <div class="card">
-          <h3>소프트웨어 중심 경험</h3>
-          <p>업데이트로 기능과 UI가 개선되는 구조라 차량이 시간이 지나도 낡는 느낌이 덜합니다.</p>
+          <h3>조용한 이동</h3>
+          <p>엔진 소음이 사라진 자리에는 더 정제된 주행 감각이 남습니다. 이동의 피로도를 줄이는 데 큰 역할을 합니다.</p>
         </div>
       </div>
     </section>
 
     <section id="experience">
-      <div class="highlight">
+      <div class="split">
         <div class="card">
-          <div class="quote">“Model 3의 장점은 스펙표보다, 매일 탈 때 쌓이는 만족감에 있다.”</div>
+          <div class="quote">“Model 3의 매력은 한 번의 시승보다, 매일 반복되는 사용 속에서 더 크게 드러납니다.”</div>
         </div>
-        <div class="card timeline">
-          <div class="step"><div class="num">1</div><div><strong>출발</strong><br/><span style="color:var(--muted)">앱/키리스 접근부터 실내 UX까지 진입 장벽이 낮습니다.</span></div></div>
-          <div class="step"><div class="num">2</div><div><strong>주행</strong><br/><span style="color:var(--muted)">정숙성, 응답성, 차체 밸런스가 전반적으로 매끄럽습니다.</span></div></div>
-          <div class="step"><div class="num">3</div><div><strong>유지</strong><br/><span style="color:var(--muted)">OTA 업데이트와 슈퍼차저 인프라가 사용 경험을 계속 보강합니다.</span></div></div>
+        <div class="card list">
+          <div class="item"><div class="num">1</div><div><div class="label">미니멀한 실내 UX</div><div class="small">군더더기 없는 디자인과 직관적인 인터페이스가 테크 제품 같은 인상을 만듭니다.</div></div></div>
+          <div class="item"><div class="num">2</div><div><div class="label">OTA 업데이트</div><div class="small">차량은 출고 후에도 계속 개선됩니다. 기능과 경험이 시간이 지나며 더 좋아지는 구조입니다.</div></div></div>
+          <div class="item"><div class="num">3</div><div><div class="label">충전 생태계</div><div class="small">충전 편의성은 전기차 만족도의 핵심입니다. 장거리 이동에서도 계획을 세우기 쉬운 편입니다.</div></div></div>
         </div>
       </div>
     </section>
 
-    <section id="why">
+    <section id="ownership">
       <div class="section-head">
-        <h2>왜 Model 3인가</h2>
-        <p>“재미, 실용, 거리, 기술” 네 가지를 균형 있게 가져가고 싶은 사람에게 특히 매력적인 선택지입니다.</p>
+        <h2>왜 많은 사람이 Model 3를 선택하는가</h2>
+        <p>재미, 효율, 브랜드 감성, 기술 경험. 이 네 요소를 한 번에 가져가고 싶은 사용자에게 Model 3는 강한 설득력을 가집니다.</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>도심 + 장거리 밸런스</h3>
-          <p>너무 크지 않아 도심에서 부담이 적고, 동시에 장거리에서도 피로감이 낮은 축에 속합니다.</p>
+          <h3>도심과 장거리의 균형</h3>
+          <p>너무 크지 않아 다루기 쉽고, 동시에 장거리에서도 충분한 여유를 제공합니다. 일상성과 확장성이 모두 좋습니다.</p>
         </div>
         <div class="card">
-          <h3>미래지향적 브랜드 감성</h3>
-          <p>차량을 “기계”보다 “플랫폼”처럼 다루는 사용자에게 잘 맞는 경험을 제공합니다.</p>
+          <h3>강한 브랜드 인상</h3>
+          <p>Model 3는 단순한 전기차가 아니라, 기술과 라이프스타일을 함께 보여주는 상징적인 제품으로 인식됩니다.</p>
         </div>
         <div class="card">
-          <h3>홍보 포인트 명확</h3>
-          <p>빠른 성능, 깔끔한 디자인, 첨단 이미지가 한 번에 전달돼 마케팅 랜딩 페이지 소재로도 강합니다.</p>
+          <h3>시간이 지나도 낡지 않는 경험</h3>
+          <p>하드웨어와 소프트웨어가 함께 작동하는 구조라, 구매 후에도 “신선한 차”처럼 느껴지는 순간이 자주 생깁니다.</p>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="banner">
+        <h2>Model 3</h2>
+        <p class="lead" style="margin:0;max-width:760px">
+          빠른 차를 원해서가 아니라, 더 나은 이동 경험을 원해서 선택하는 세단. 조용하고, 즉각적이며, 매일 타고 싶어지는 전기차.
+        </p>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      Demo promotional website for Tesla Model 3 · Built with static HTML/CSS · Hosted via GitHub Pages
-    </div>
+    <div class="wrap">Crafted as a premium launch-style landing page · Hosted on GitHub Pages</div>
   </footer>
 </body>
 </html>
